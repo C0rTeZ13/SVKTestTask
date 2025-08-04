@@ -1,0 +1,57 @@
+EventReserveRequest:
+  type: object
+  properties:
+    name:
+      type: string
+      description: Имя покупателя
+      example: Name
+    places:
+      type: array
+      description: Список ID мест
+      items:
+        type: integer
+        description: ID места
+        example: 5
+  required:
+    - name
+    - places
+
+EventResponse:
+  type: object
+  properties:
+    id:
+      type: integer
+      description: ID места
+      example: 5
+    x:
+      type: float
+      description: Координата X
+      example: 1.0
+    y:
+      type: float
+      description: Координата Y
+      example: 1.0
+    width:
+      type: float
+      description: Ширина
+      example: 1.0
+    height:
+      type: float
+      description: Высота
+      example: 1.0
+    is_available:
+      type: boolean
+      description: Место доступно
+      example: true
+
+EventReserveResponse:
+  type: object
+  properties:
+    success:
+      type: boolean
+      description: Результат бронирования
+      example: true
+    reservation_id:
+      type: string
+      description: ID резерва
+      example: 3

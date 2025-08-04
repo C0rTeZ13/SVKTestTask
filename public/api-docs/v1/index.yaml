@@ -1,0 +1,47 @@
+openapi: 3.0.0
+info:
+  title: SVKTestTask
+  version: 1.0.0
+  description: API шлюз для работы с мероприятиями
+
+servers:
+  - url: http://localhost:8000/api
+    description: Development Server
+
+tags:
+  - name: shows
+    description: Мероприятия
+  - name: events
+    description: События
+
+paths:
+  /shows:
+    $ref: "./shows/paths.yaml#/ShowsList"
+  /shows/{id}/events:
+    $ref: "./shows/paths.yaml#/ShowCurrent"
+  /events/{id}/places:
+    $ref: "./events/paths.yaml#/EventCurrent"
+  /events/{id}/reserve:
+    $ref: "./events/paths.yaml#/EventReserve"
+
+components:
+  parameters:
+    PathId:
+      name: id
+      in: path
+      required: true
+      description: ID
+      schema:
+        type: integer
+
+  responses:
+    BadRequest:
+      description: Неверный запрос
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+                example: Ошибка валидации

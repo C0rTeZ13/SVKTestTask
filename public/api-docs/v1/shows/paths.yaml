@@ -1,0 +1,33 @@
+ShowsList:
+  get:
+    summary: Получить список мероприятий
+    tags:
+      - shows
+    responses:
+      '200':
+        description: Успешный запрос
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                response:
+                  $ref: './schemas/shows.yaml#/ShowsResponse'
+
+ShowCurrent:
+  get:
+    summary: Получить список событий мероприятия
+    tags:
+      - shows
+    parameters:
+      - $ref: '../index.yaml#/components/parameters/PathId'
+    responses:
+      '200':
+        description: Успешный запрос
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                response:
+                  $ref: './schemas/shows.yaml#/ShowResponse'

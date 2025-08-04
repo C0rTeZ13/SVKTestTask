@@ -1,0 +1,39 @@
+ShowsResponse:
+  type: array
+  items:
+    type: object
+    properties:
+      id:
+        type: integer
+        description: ID мероприятия
+        example: 5
+      name:
+        type: string
+        description: Название мероприятия
+        example: Name
+    required:
+      - id
+      - name
+
+ShowResponse:
+  type: array
+  items:
+    type: object
+    properties:
+      id:
+        type: integer
+        description: ID события
+        example: 2
+      showId:
+        type: integer
+        description: ID мероприятия
+        example: 3
+      date:
+        type: string
+        format: date-time
+        description: Дата события
+        example: '2019-08-22 20:26:38'
+    required:
+      - id
+      - showId
+      - date

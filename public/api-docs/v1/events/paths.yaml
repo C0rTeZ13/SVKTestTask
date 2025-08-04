@@ -1,0 +1,43 @@
+EventCurrent:
+  get:
+    summary: Получить список мест события
+    tags:
+      - events
+    parameters:
+      - $ref: '../index.yaml#/components/parameters/PathId'
+    responses:
+      '200':
+        description: Успешный запрос
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                response:
+                  $ref: './schemas/events.yaml#/EventResponse'
+
+EventReserve:
+  post:
+    summary: Забронировать места события
+    tags:
+      - events
+    parameters:
+      - $ref: '../index.yaml#/components/parameters/PathId'
+    requestBody:
+      required: true
+      content:
+        application/json:
+          schema:
+            $ref: './schemas/events.yaml#/EventReserveRequest'
+    responses:
+      '200':
+        description: Успешный запрос
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                response:
+                  $ref: './schemas/events.yaml#/EventReserveResponse'
+      '400':
+        $ref: '../index.yaml#/components/responses/BadRequest'
